@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نکستا | هنرستان شهید مطهری برازجان</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%86%DA%A9%D8%B3%D8%AA%D8%A7%22%2C%22short_name%22%3A%22%D9%86%DA%A9%D8%B3%D8%AA%D8%A7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23171c3b%22%2C%22theme_color%22%3A%22%234f46e5%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22fa%22%7D">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نکستا">
+<style>
+:root{
+  --bg:#eef1ff;--card:#fff;--text:#1d2333;--muted:#6b7288;--line:#e3e7f0;
+  --main:#4f46e5;--main2:#3b82f6;--soft:#eeedfd;
+  --ok:#15803d;--bad:#dc2626;--gold:#f59e0b;
+  --font-size:16px;--bg-img:url('bg.jpg');
+  --icon-grad:linear-gradient(135deg,#6366f1 0%,#3b82f6 55%,#8b5cf6 100%);
+}
+body.dark{
+  --bg:#10131c;--card:#1a1f2d;--text:#eef0f7;--muted:#9aa2b8;--line:#2b3244;
+  --main:#8b85ff;--main2:#60a5fa;--soft:#262a48;
+  --ok:#4ade80;--bad:#f87171;
+  --icon-grad:linear-gradient(135deg,#6366f1 0%,#3b82f6 55%,#a78bfa 100%);
+}
+body.calm *{transition:none!important;animation:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  background:linear-gradient(160deg,#eef1ff 0%,#e4e8ff 35%,#dfe4ff 65%,#ece8ff 100%);
+  background-attachment:fixed;color:var(--text);line-height:1.8;
+  position:relative;min-height:100vh;padding-bottom:20px;
+}
+body.dark{background:linear-gradient(160deg,#0f1326 0%,#141a33 50%,#10131c 100%);background-attachment:fixed}
+body::before{
+  content:'';position:fixed;inset:0;background-image:var(--bg-img);
+  background-size:min(85vmin,620px) min(85vmin,620px);
+  background-position:center center;background-repeat:no-repeat;
+  opacity:.14;z-index:-2;pointer-events:none;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(99,102,241,.16) 0%,transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(59,130,246,.14) 0%,transparent 45%),
+    radial-gradient(circle at 50% 50%,rgba(238,241,255,.25) 0%,rgba(238,241,255,.7) 75%);
+  z-index:-1;pointer-events:none;
+}
+body.dark::after{
+  background:
+    radial-gradient(circle at 15% 20%,rgba(99,102,241,.22) 0%,transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(59,130,246,.18) 0%,transparent 45%),
+    radial-gradient(circle at 50% 50%,rgba(16,19,28,.55) 0%,rgba(16,19,28,.9) 75%);
+}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(79,70,229,.12);
+  padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+body.dark header{background:rgba(26,31,45,.88);border-bottom:1px solid var(--line)}
+header b{color:var(--main);font-size:1.25rem;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #d4af37;box-shadow:0 2px 10px rgba(79,70,229,.25);background:#0b2545;flex-shrink:0}
+.brand-latin{font-family:'Segoe UI',Tahoma,sans-serif;font-weight:700;letter-spacing:1px;font-size:.95rem;color:var(--main)}
+main{max-width:900px;margin:auto;padding:16px;position:relative;z-index:1;font-size:var(--font-size)}
+h1{font-size:1.5rem;margin-bottom:8px}h2{font-size:1.2rem;margin:4px 0 12px}h3{font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.card{
+  background:rgba(255,255,255,.86);border:1px solid rgba(79,70,229,.12);
+  border-radius:16px;padding:14px;margin-bottom:12px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px rgba(79,70,229,.08);
+}
+body.dark .card{background:rgba(26,31,45,.9);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.grid .card{margin:0}
+.tile{cursor:pointer;text-align:center;transition:transform .2s}.tile:active{transform:scale(.95)}
+.tile i{
+  font-style:normal;font-size:1.7rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.8rem;height:2.8rem;border-radius:16px;
+  background:var(--icon-grad);
+  box-shadow:0 8px 22px rgba(79,70,229,.35),inset 0 1px 1px rgba(255,255,255,.55);
+  margin-bottom:8px;position:relative;overflow:hidden;
+  color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.35);
+}
+.tile i::before{
+  content:'';position:absolute;top:0;right:0;width:100%;height:48%;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.hero{
+  text-align:center;padding:36px 16px;
+  background:linear-gradient(135deg,#4f46e5,#3b82f6 60%,#8b5cf6);
+  color:#fff;border-radius:22px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+  box-shadow:0 12px 34px rgba(79,70,229,.35);
+}
+.hero-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #f5d36a;box-shadow:0 8px 28px rgba(0,0,0,.28);margin-bottom:10px;background:#0b2545}
+.hero h1{margin-bottom:4px}
+.hero .sub{opacity:.92;font-size:.95rem}
+button{font:inherit;background:var(--main);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;margin:4px 0 4px 4px;transition:transform .12s,box-shadow .2s}
+button:active{transform:scale(.97)}
+button.alt{background:var(--soft);color:var(--main)}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{
+  font:inherit;width:100%;padding:9px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--card);color:var(--text);margin:4px 0 10px;
+}
+input[type=checkbox]{width:auto;margin-left:8px}
+input[type=color]{height:44px;padding:2px;cursor:pointer}
+label{display:block}
+.muted{color:var(--muted);font-size:.9rem}
+.err{color:var(--bad)}.ok{color:var(--ok)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--main),var(--main2));transition:width .5s}
+.opt{display:block;width:100%;text-align:right;background:var(--soft);color:var(--text);border:2px solid transparent;padding:10px}
+.opt.sel{border-color:var(--main)}
+#toast{position:fixed;bottom:28px;right:50%;transform:translateX(50%);background:#111827;color:#fff;padding:8px 18px;border-radius:20px;display:none;z-index:99;white-space:nowrap}
+#installBtn{position:fixed;bottom:70px;left:16px;z-index:18;display:none;background:var(--main);color:#fff;border:0;border-radius:24px;padding:10px 18px;box-shadow:0 6px 20px rgba(79,70,229,.4);cursor:pointer;font-weight:700}
+#installBtn.show{display:block}
+#offlineBar{position:fixed;top:0;right:0;left:0;background:#b45309;color:#fff;text-align:center;padding:4px;font-size:.85rem;z-index:30;display:none}
+#offlineBar.show{display:block}
+
+.captcha-box{display:flex;align-items:center;gap:10px;margin:6px 0 10px;flex-wrap:wrap}
+.captcha-img{height:54px;border-radius:10px;border:1px solid var(--line);user-select:none;cursor:pointer;background:#fff}
+.captcha-refresh{background:var(--soft);color:var(--main);border:0;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:1.1rem}
+
+.u-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.u-row:last-child{border-bottom:0}
+.u-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:#fff;background:linear-gradient(135deg,#4f46e5,#3b82f6);flex-shrink:0}
+.u-info{flex:1;min-width:0}
+.u-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-info .muted{font-size:.8rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:12px}
+.stat-box{background:var(--card);border:1px solid rgba(79,70,229,.12);border-radius:14px;padding:12px;text-align:center}
+.stat-box b{display:block;font-size:1.4rem;color:var(--main)}
+.stat-box span{font-size:.8rem;color:var(--muted)}
+.badge{display:inline-block;background:var(--soft);color:var(--main);border-radius:8px;padding:2px 8px;font-size:.75rem;margin-right:4px}
+
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cal-title{font-size:1.2rem;font-weight:700}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{padding:8px 14px;border-radius:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.cal-wd{text-align:center;font-size:.85rem;color:var(--muted);padding:4px 0;font-weight:700}
+.cal-wd.fri{color:var(--bad)}
+.cal-cell{min-height:72px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center}
+.cal-cell.empty{background:transparent;border:0;cursor:default;pointer-events:none}
+.cal-cell.today{border:2px solid var(--main);background:var(--soft)}
+.cal-cell.fri .cal-day{color:var(--bad)}
+.cal-day{font-size:1rem;font-weight:700;line-height:1}
+.cal-greg{font-size:.65rem;color:var(--muted);margin-top:1px}
+.cal-day-events{display:flex;flex-direction:column;gap:2px;margin-top:4px;width:100%;font-size:.65rem;line-height:1.2;overflow:hidden}
+.cal-ev{background:var(--soft);color:var(--main);border-radius:5px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.tk{background:rgba(21,128,61,.12);color:var(--ok)}
+.cal-today-card{background:linear-gradient(135deg,#4f46e5,#3b82f6);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(79,70,229,.22)}
+.cal-today-card b{font-size:1.1rem}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+.cal-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* پنل معلمان */
+.teachers-hero{
+  text-align:center;padding:26px 16px;
+  background:linear-gradient(135deg,#4f46e5,#3b82f6 60%,#8b5cf6);
+  color:#fff;border-radius:22px;margin-bottom:16px;
+  box-shadow:0 12px 34px rgba(79,70,229,.3);
+  position:relative;overflow:hidden;
+}
+.teachers-hero h1{color:#fff;margin:0}
+.teachers-hero .sub{opacity:.92;font-size:.9rem;margin-top:4px}
+.principal-card{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,rgba(79,70,229,.96),rgba(59,130,246,.96));
+  color:#fff;border-radius:18px;padding:16px;margin-bottom:16px;
+  box-shadow:0 12px 30px rgba(79,70,229,.35);
+  position:relative;overflow:hidden;
+}
+.principal-card::after{content:'👑';position:absolute;left:10px;top:8px;font-size:1.2rem}
+.principal-av{
+  width:60px;height:60px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.5rem;color:#fff;
+  background:rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.3);
+}
+.principal-info{flex:1;min-width:0}
+.principal-name{font-weight:800;font-size:1.1rem}
+.principal-role{font-size:.85rem;opacity:.92;margin-top:2px}
+.principal-tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:8px;padding:2px 10px;font-size:.72rem;margin-top:4px;font-weight:700}
+.teachers-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:12px;
+}
+.teacher-card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:16px 10px;text-align:center;
+  box-shadow:0 6px 18px rgba(79,70,229,.08);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.teacher-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(79,70,229,.18)}
+.teacher-av{
+  width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 10px;
+  font-weight:800;font-size:1.5rem;color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 2px 4px rgba(255,255,255,.35);
+}
+.teacher-name{font-weight:800;font-size:.95rem;margin-bottom:4px}
+.teacher-subj{
+  font-size:.8rem;color:var(--muted);
+  background:var(--soft);color:var(--main);
+  display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;
+}
+
+#pkWrap{position:relative;width:100%;max-width:620px;margin:0 auto;user-select:none;-webkit-user-select:none}
+#pkField{position:relative;width:100%;aspect-ratio:16/10;border-radius:20px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#7dd3fc 0%,#38bdf8 18%,transparent 45%),linear-gradient(180deg,#166534 0%,#15803d 38%,#166534 62%,#14532d 100%);
+  box-shadow:0 20px 50px rgba(21,128,61,.35),inset 0 0 80px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);cursor:crosshair;touch-action:manipulation}
+#pkField::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px);pointer-events:none;z-index:1}
+.pitch{position:absolute;left:0;right:0;bottom:0;height:62%;background:repeating-linear-gradient(90deg,#15803d 0 8%,#166534 8% 16%);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.pitch-line{position:absolute;left:18%;right:18%;bottom:8%;height:24%;border:3px solid rgba(255,255,255,.75);border-radius:0 0 6px 6px;border-top:0;pointer-events:none;z-index:2}
+.spot{position:absolute;left:50%;bottom:12%;width:10px;height:5px;background:#fff;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 8px rgba(255,255,255,.9);z-index:2}
+.goal{position:absolute;left:28%;right:28%;top:8%;height:34%;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:5px solid #f8fafc;border-bottom:0;border-radius:6px 6px 0 0;box-shadow:0 0 25px rgba(255,255,255,.5),inset 0 0 30px rgba(0,0,0,.4)}
+.goal::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 14px),repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 1px,transparent 1px 14px);pointer-events:none;opacity:.85}
+.goal::after{content:'';position:absolute;left:-6px;right:-6px;top:-8px;height:8px;background:#f8fafc;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#keeper{position:absolute;bottom:6%;left:50%;width:64px;height:96px;transform:translateX(-50%);z-index:4;pointer-events:none;transition:left .18s ease-out}
+#keeper .k-body{position:absolute;inset:0;background:linear-gradient(180deg,#facc15 0%,#eab308 40%,#ca8a04 100%);border-radius:32px 32px 18px 18px;border:2px solid #713f12;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 4px 8px rgba(255,255,255,.35)}
+#keeper .k-head{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#fde68a;border:2px solid #92400e;box-shadow:inset -4px -4px 8px rgba(0,0,0,.2)}
+#keeper .k-gloves{position:absolute;top:14px;left:-16px;right:-16px;height:28px;display:flex;justify-content:space-between;pointer-events:none}
+#keeper .k-gloves::before,#keeper .k-gloves::after{content:'';width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fca5a5 60%,#dc2626);border:2px solid #7f1d1d;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#keeper.dive-l{left:18%;transform:translateX(-50%) rotate(-15deg)}
+#keeper.dive-r{left:82%;transform:translateX(-50%) rotate(15deg)}
+#keeper.dive-c{left:50%;transform:translateX(-50%) scaleY(1.08)}
+#keeper.dive-h{left:50%;transform:translateX(-50%) scaleY(.55) translateY(-30px)}
+#pkBall{position:absolute;bottom:10%;left:50%;width:44px;height:44px;transform:translate(-50%,0);z-index:6;pointer-events:none;transition:transform .7s cubic-bezier(.25,.8,.4,1),bottom .7s cubic-bezier(.25,.8,.4,1);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#f1f5f9 30%,#cbd5e1 65%,#94a3b8 100%);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 -6px 10px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.target{position:absolute;z-index:5;width:36px;height:36px;border-radius:50%;border:3px dashed rgba(255,255,255,.95);background:rgba(79,70,229,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;animation:tpulse 1.5s ease-in-out infinite;transition:transform .15s}
+.target:hover{transform:scale(1.15);background:rgba(220,38,38,.55);border-color:#fca5a5}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.target.gone{display:none}
+#pkHud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;z-index:8;pointer-events:none;flex-wrap:wrap}
+.pk-box{background:rgba(15,23,42,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 12px;color:#fff;font-weight:700;font-size:.85rem;text-align:center;min-width:68px}
+.pk-box span{display:block;font-size:.65rem;opacity:.8;font-weight:400}
+.pk-box.goals{background:linear-gradient(135deg,rgba(21,128,61,.85),rgba(34,197,94,.75))}
+.pk-box.streak{background:linear-gradient(135deg,rgba(234,88,12,.85),rgba(251,146,60,.75))}
+#pkMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:9;pointer-events:none;font-size:2.2rem;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6);opacity:0;transition:opacity .25s,transform .25s;transform:scale(.8)}
+#pkMsg.show{opacity:1;transform:scale(1.1)}
+#pkMsg.goal{color:#86efac;text-shadow:0 0 30px rgba(34,197,94,.9),0 4px 18px rgba(0,0,0,.6)}
+#pkMsg.miss{color:#fca5a5;text-shadow:0 0 30px rgba(239,68,68,.9),0 4px 18px rgba(0,0,0,.6)}
+#pkMsg.streak{color:#fbbf24;text-shadow:0 0 30px rgba(251,191,36,.9),0 4px 18px rgba(0,0,0,.6)}
+.pk-spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:7;animation:sparkOut .7s ease-out forwards}
+@keyframes sparkOut{0%{transform:scale(1);opacity:1}100%{transform:scale(0) translate(var(--dx),var(--dy));opacity:0}}
+#pkTimer{position:absolute;bottom:8px;left:10px;right:10px;height:6px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;z-index:8;display:none}
+#pkTimer.show{display:block}
+#pkTimerBar{height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);border-radius:6px;width:100%;transition:width .1s linear}
+.pk-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pk-btn{background:linear-gradient(135deg,#4f46e5,#3b82f6);color:#fff;border:0;border-radius:14px;padding:10px 22px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,.35);font-size:.95rem}
+.pk-btn.alt{background:var(--soft);color:var(--main);box-shadow:none}
+.pk-hint{text-align:center;color:var(--muted);font-size:.85rem;margin:8px 0}
+.pk-progress{display:flex;gap:6px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+.pk-dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:1px solid var(--line)}
+.pk-dot.goal{background:#22c55e;border-color:#15803d}
+.pk-dot.miss{background:#ef4444;border-color:#b91c1c}
+.pk-ball-picker{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.pk-ball-opt{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;border:2px solid transparent;background:var(--soft);transition:transform .15s}
+.pk-ball-opt:hover{transform:scale(1.1)}
+.pk-ball-opt.sel{border-color:var(--main);box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.badge-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;position:relative;transition:transform .2s}
+.badge-card.locked{opacity:.45;filter:grayscale(.7)}
+.badge-card.unlocked{border-color:var(--main);box-shadow:0 8px 22px rgba(79,70,229,.2)}
+.badge-card:hover{transform:translateY(-3px)}
+.badge-icon{font-size:2.4rem;display:block;margin-bottom:6px}
+.badge-name{font-weight:700;font-size:.9rem}
+.badge-desc{font-size:.72rem;color:var(--muted);margin-top:2px}
+
+.daily-card{background:linear-gradient(135deg,#4f46e5,#3b82f6 60%,#8b5cf6);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(79,70,229,.3);position:relative;overflow:hidden}
+.daily-card::after{content:'🎯';position:absolute;left:-10px;bottom:-25px;font-size:6rem;opacity:.12;transform:rotate(-15deg)}
+.daily-card h2{margin:0 0 6px;color:#fff}
+.daily-card .challenge{font-size:1.05rem;font-weight:700;margin:8px 0}
+.daily-card .bar{background:rgba(255,255,255,.25)}
+.daily-card .bar span{background:#fff}
+.daily-card .reward{font-size:.85rem;opacity:.92}
+
+.rec-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rec-row:last-child{border-bottom:0}
+.rec-rank{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;background:var(--soft);color:var(--main);flex-shrink:0}
+.rec-rank.gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff}
+.rec-rank.silver{background:linear-gradient(135deg,#9ca3af,#d1d5db);color:#fff}
+.rec-rank.bronze{background:linear-gradient(135deg,#b45309,#d97706);color:#fff}
+.rec-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rec-score{font-weight:700;color:var(--main)}
+
+.theme-swatches{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.theme-swatch{width:40px;height:40px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform .15s;position:relative}
+.theme-swatch:hover{transform:scale(1.12)}
+.theme-swatch.sel{border-color:var(--text);box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+
+.about-hero{
+  text-align:center;padding:28px 16px;
+  background:linear-gradient(135deg,#4f46e5,#3b82f6 55%,#8b5cf6);
+  color:#fff;border-radius:22px;margin-bottom:16px;
+  box-shadow:0 12px 34px rgba(79,70,229,.35);
+  position:relative;overflow:hidden;
+}
+.about-hero::after{content:'📚';position:absolute;left:-10px;bottom:-30px;font-size:8rem;opacity:.12;transform:rotate(-20deg)}
+.about-hero h1{margin-bottom:6px}
+.about-school{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  padding:6px 14px;border-radius:999px;font-size:.85rem;margin-top:8px;
+}
+.member-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:14px;margin-bottom:12px;
+  position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;
+}
+.member-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(79,70,229,.16)}
+.member-card.leader{border-color:var(--main);box-shadow:0 8px 24px rgba(79,70,229,.18)}
+.member-card.leader::before{content:'👑';position:absolute;top:8px;left:10px;font-size:1.1rem}
+.member-av{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.3rem;color:#fff;
+  background:linear-gradient(135deg,#6366f1,#3b82f6);
+  box-shadow:0 6px 16px rgba(79,70,229,.35);
+}
+.member-card.leader .member-av{background:linear-gradient(135deg,#4f46e5,#8b5cf6)}
+.member-info{flex:1;min-width:0}
+.member-name{font-weight:800;font-size:1.05rem}
+.member-role{font-size:.82rem;color:var(--muted);margin-top:2px}
+.member-tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:8px;padding:1px 8px;font-size:.7rem;margin-top:4px;font-weight:600}
+.member-card.leader .member-tag{background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff}
+
+@media(max-width:480px){
+  .cal-cell{min-height:62px;padding:4px}.cal-day{font-size:.9rem}.cal-day-events{display:none}
+  body::before{background-size:min(78vmin,430px) min(78vmin,430px)}
+  #keeper{width:52px;height:78px}
+  #pkBall{width:36px;height:36px;font-size:1.1rem}
+  .target{width:30px;height:30px}
+  .tile i{width:2.5rem;height:2.5rem;font-size:1.5rem}
+  .teachers-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+</style>
+</head>
+<body>
+<div id="offlineBar">📴 حالت آفلاین — اطلاعات ذخیره‌شده نمایش داده می‌شود</div>
+<header>
+  <b onclick="go(S.user?'dash':'home')">
+    <img class="brand-logo" src="logo.jpg" alt="لوگوی هنرستان" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230b2545%22 stroke=%22%23d4af37%22 stroke-width=%224%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23d4af37%22%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E'">
+    نکستا
+    <span class="brand-latin">𝙉𝙚𝙭𝙩𝙖</span>
+  </b>
+  <div id="nav"></div>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+<button id="installBtn">📲 نصب نکستا</button>
+
+<script>window.onerror=function(m,u,l){document.getElementById("app").textContent="خطا در خط "+l+": "+m}</script>
+<script>
+const CLOUD_CONFIG={
+  BIN_ID:'6b35238c27a63f3294e35dd4',
+  API_KEY:'$2a$10$23pXikMulng4SE/Nyoli20BwmFqEiDi.bsv1EOaNEtI5FKQm9P.0y',
+  ENABLED:true
+};
+const GENERAL=['فارسی','ریاضی','زبان انگلیسی','تعلیمات دینی'];
+const SPECIAL=['دانش فنی','نگهداری سیستم','راه‌اندازی سیستم','نقشه‌کشی','ارائه خدمات'];
+const COURSES=GENERAL.concat(SPECIAL);
+const PODS=['پودمان اول','پودمان دوم','پودمان سوم'];
+const KINDS=['فیلم','جزوه','تمرین'];
+const SCHOOL='هنرستان شهید مطهری برازجان';
+
+// 👨‍🏫 لیست معلمان (از تصویر)
+const PRINCIPAL={name:'میلاد کریمی',role:'مدیر هنرستان',initial:'م'};
+const TEACHERS=[
+  {name:'باقری فرد',subj:'همه کلاس‌ها',initial:'ب',color:'#b91c1c'},
+  {name:'جواد کمال شنبیدی',subj:'ریاضی',initial:'ج',color:'#a16207'},
+  {name:'حکیم دبستانی',subj:'عربی',initial:'ح',color:'#65a30d'},
+  {name:'رضا جوکار',subj:'فارسی',initial:'ر',color:'#16a34a'},
+  {name:'صالحی',subj:'زبان انگلیسی',initial:'ص',color:'#0d9488'},
+  {name:'سیامک پوراکبری',subj:'جغرافیا',initial:'س',color:'#1e40af'},
+  {name:'صادق دشتی',subj:'دانش فنی',initial:'ص',color:'#7e22ce'},
+  {name:'حمید بنافی',subj:'دانش فنی و نگهداری سیستم',initial:'ح',color:'#be185d'},
+  {name:'مهراد گلزار',subj:'الزامات محیط کار',initial:'م',color:'#84cc16'},
+  {name:'سید عسکر موسوی زیارتی',subj:'نگهداری سیستم',initial:'س',color:'#9a3412'}
+];
+
+const QUIZ={
+ 'ریاضی':[['حاصل ۳ × (۴ + ۲) چیست؟',['۱۴','۱۸','۲۴'],1],['ریشه دوم ۸۱ کدام است؟',['۸','۹','۱۱'],1],['۲۵ درصد ۲۰۰ چند است؟',['۲۵','۴۰','۵۰'],2]],
+ 'زبان انگلیسی':[['معنی Book چیست؟',['کتاب','میز','پنجره'],0],['گذشته go کدام است؟',['goed','went','gone'],1],['I ___ a student.',['is','are','am'],2]],
+ 'نگهداری سیستم':[['کدام قطعه حافظه موقت است؟',['RAM','SSD','HDD'],0],['خمیر سیلیکون کجا استفاده می‌شود؟',['بین CPU و خنک‌کننده','روی رم','داخل هارد'],0],['پیش از باز کردن کیس چه باید کرد؟',['قطع برق','روشن کردن سیستم','نصب ویندوز'],0]],
+ 'default':[['بهترین زمان مرور درس کدام است؟',['فقط شب امتحان','به‌صورت منظم','هیچ‌وقت'],1],['پیش از آزمون پودمان بهتر است...',['تمرین‌ها حل شوند','درس رها شود','جزوه حذف شود'],0],['برای رفع اشکال از چه کسی کمک می‌گیریم؟',['معلم','هیچ‌کس','فرقی ندارد'],0]]
+};
+
+const THEMES=[
+  {name:'بنفش-آبی',main:'#4f46e5',main2:'#3b82f6',g1:'#6366f1',g2:'#3b82f6',g3:'#8b5cf6'},
+  {name:'سبز-فیروزه‌ای',main:'#059669',main2:'#14b8a6',g1:'#10b981',g2:'#14b8a6',g3:'#06b6d4'},
+  {name:'صورتی-نارنجی',main:'#db2777',main2:'#f97316',g1:'#ec4899',g2:'#f97316',g3:'#f43f5e'},
+  {name:'آبی-سرمه‌ای',main:'#2563eb',main2:'#0ea5e9',g1:'#3b82f6',g2:'#0ea5e9',g3:'#1d4ed8'},
+  {name:'قرمز-طلایی',main:'#dc2626',main2:'#f59e0b',g1:'#ef4444',g2:'#f59e0b',g3:'#b91c1c'},
+  {name:'ارغوانی-صورتی',main:'#9333ea',main2:'#ec4899',g1:'#a855f7',g2:'#ec4899',g3:'#7c3aed'}
+];
+
+const BADGES=[
+  {id:'first5',icon:'🌱',name:'تازه‌کار',desc:'اولین ۵ امتیاز',need:5,check:(s)=>s.points>=5},
+  {id:'p25',icon:'⭐',name:'کوشا',desc:'۲۵ امتیاز',need:25,check:(s)=>s.points>=25},
+  {id:'p50',icon:'🌟',name:'ستاره‌ی نکستا',desc:'۵۰ امتیاز',need:50,check:(s)=>s.points>=50},
+  {id:'p100',icon:'💎',name:'الماس',desc:'۱۰۰ امتیاز',need:100,check:(s)=>s.points>=100},
+  {id:'p250',icon:'🏆',name:'استاد',desc:'۲۵۰ امتیاز',need:250,check:(s)=>s.points>=250},
+  {id:'exam1',icon:'📝',name:'آزمون‌دهنده',desc:'اولین آزمون',need:1,check:(s)=>s.results.length>=1},
+  {id:'exam3',icon:'📚',name:'آزمون‌باز',desc:'۳ آزمون',need:3,check:(s)=>s.results.length>=3},
+  {id:'perfect',icon:'💯',name:'کامل',desc:'نمره ۱۰۰٪',need:1,check:(s)=>s.results.some(r=>r.p>=100)},
+  {id:'goal1',icon:'⚽',name:'اولین گل',desc:'۱ گل پنالتی',need:1,check:(s)=>(s.pkBest||0)>=1},
+  {id:'goal3',icon:'🥅',name:'پنالتی‌زن',desc:'۳ گل در یک بازی',need:3,check:(s)=>(s.pkBest||0)>=3},
+  {id:'goal5',icon:'🔥',name:'استاد پنالتی',desc:'۵ گل در یک بازی',need:5,check:(s)=>(s.pkBest||0)>=5},
+  {id:'streak3',icon:'⚡',name:'استریک‌دار',desc:'۳ گل پشت سر هم',need:3,check:(s)=>(s.pkTotalGoals||0)>=3},
+  {id:'daily3',icon:'📅',name:'منظم',desc:'۳ چالش روزانه',need:3,check:(s)=>(s.dailyDone||0)>=3},
+  {id:'fav5',icon:'⭐',name:'جمع‌کننده',desc:'۵ علاقه‌مندی',need:5,check:(s)=>s.favs.length>=5},
+  {id:'allfriends',icon:'👥',name:'خوش‌برخورد',desc:'۱۰ دوست',need:10,check:(s)=>(s.users||[]).length>=10}
+];
+
+const DEF={
+  user:null,done:{},seen:{},favs:[],results:[],points:0,log:[],tickets:[],read:[],
+  recent:[],events:[],users:[],pkBest:0,pkTotalGoals:0,pkTotalShots:0,pkBall:0,
+  earnedBadges:[],daily:null,dailyDone:0,pkRecords:[],
+  set:{dark:false,calm:false,size:16,goal:30,remind:'18:00',exam:true,task:true,msg:true,sfx:true,theme:0}
+};
+let S=JSON.parse(JSON.stringify(DEF));
+try{
+  const raw=localStorage.getItem('nexta');
+  if(raw){
+    const d=JSON.parse(raw);
+    S=Object.assign({},DEF,d);
+    S.set=Object.assign({},DEF.set,d.set||{});
+    if(d.user)S.user=d.user;
+    if(!Array.isArray(S.events))S.events=[];
+    if(!Array.isArray(S.users))S.users=[];
+    if(!Array.isArray(S.earnedBadges))S.earnedBadges=[];
+    if(!Array.isArray(S.pkRecords))S.pkRecords=[];
+  }
+}catch(e){}
+const save=()=>{try{localStorage.setItem('nexta',JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const en=t=>t.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+const bar=p=>`<div class="bar"><span style="width:${p}%"></span></div>`;
+const tile=(a,i,t,s='')=>`<div class="card tile" onclick="${a}"><i>${i}</i><h3>${t}</h3><div class="muted">${s}</div></div>`;
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2200)}
+function addPoints(n,why){S.points+=n;S.log.unshift(`${why} (+${fa(n)})`);S.log=S.log.slice(0,20);save();checkBadges()}
+
+function apply(){
+  document.body.className=(S.set.dark?'dark ':'')+(S.set.calm?'calm':'');
+  document.documentElement.style.fontSize=S.set.size+'px';
+  const th=THEMES[S.set.theme||0];
+  const r=document.documentElement.style;
+  r.setProperty('--main',th.main);
+  r.setProperty('--main2',th.main2);
+  r.setProperty('--icon-grad',`linear-gradient(135deg,${th.g1} 0%,${th.g2} 55%,${th.g3} 100%)`);
+}
+
+const key=(c,p,k)=>c+'|'+p+'|'+k;
+function pct(c,p){const pods=p===undefined?[0,1,2]:[p];let n=0;pods.forEach(i=>KINDS.forEach((_,k)=>{if(S.done[key(c,i,k)])n++}));return Math.round(n*100/(pods.length*KINDS.length))}
+const status=(c,p)=>{const v=pct(c,p);return v==100?'✅ تکمیل‌شده':v||S.seen[c+'|'+p]?'🟡 در حال یادگیری':'⚪ مشاهده‌نشده'};
+
+let AC=null;
+function getAC(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function unlockAudio(){const c=getAC();if(c&&c.state==='suspended')c.resume().catch(()=>{})}
+
+function sfxKick(){if(!S.set.sfx)return;const c=getAC();if(!c)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+0.15);g.gain.setValueAtTime(0.4,t);g.gain.exponentialRampToValueAtTime(0.01,t+0.2);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.22);const buf=c.createBuffer(1,c.sampleRate*0.08,c.sampleRate);const data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);const src=c.createBufferSource();src.buffer=buf;const g2=c.createGain();g2.gain.setValueAtTime(0.15,t);g2.gain.exponentialRampToValueAtTime(0.01,t+0.08);src.connect(g2);g2.connect(c.destination);src.start(t)}
+function sfxGoal(){if(!S.set.sfx)return;const c=getAC();if(!c)return;const t=c.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.08);g.gain.linearRampToValueAtTime(0.25,t+i*0.08+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.08+0.4);o.connect(g);g.connect(c.destination);o.start(t+i*0.08);o.stop(t+i*0.08+0.45)});const buf=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate);const data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*0.4*(1-Math.pow(i/data.length,2));const src=c.createBufferSource();src.buffer=buf;const filt=c.createBiquadFilter();filt.type='bandpass';filt.frequency.value=1200;filt.Q.value=0.8;const g2=c.createGain();g2.gain.setValueAtTime(0.25,t);g2.gain.exponentialRampToValueAtTime(0.01,t+1.2);src.connect(filt);filt.connect(g2);g2.connect(c.destination);src.start(t)}
+function sfxMiss(){if(!S.set.sfx)return;const c=getAC();if(!c)return;const t=c.currentTime;[400,300,220].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t+i*0.1);o.frequency.exponentialRampToValueAtTime(f*0.7,t+i*0.1+0.25);g.gain.setValueAtTime(0.15,t+i*0.1);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.1+0.3);o.connect(g);g.connect(c.destination);o.start(t+i*0.1);o.stop(t+i*0.1+0.32)})}
+function sfxStreak(){if(!S.set.sfx)return;const c=getAC();if(!c)return;const t=c.currentTime;[784,988,1319,1568].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.06);g.gain.linearRampToValueAtTime(0.22,t+i*0.06+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.06+0.5);o.connect(g);g.connect(c.destination);o.start(t+i*0.06);o.stop(t+i*0.06+0.55)})}
+function sfxClick(){if(!S.set.sfx)return;const c=getAC();if(!c)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=800;g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.06)}
+function sfxWin(){if(!S.set.sfx)return;const c=getAC();if(!c)return;const t=c.currentTime;[523,659,784,1047,1319].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.1);g.gain.linearRampToValueAtTime(0.28,t+i*0.1+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.1+0.6);o.connect(g);g.connect(c.destination);o.start(t+i*0.1);o.stop(t+i*0.1+0.65)})}
+
+const div=(a,b)=>~~(a/b), mod=(a,b)=>a-~~(a/b)*b;
+function toJalaali(gy,gm,gd){const g_d_m=[0,31,59,90,120,151,181,212,243,273,304,334];let jy=(gy<=1600)?0:979;gy-=(gy<=1600)?621:1600;let days=365*gy+div(gy+3,4)-div(gy+99,100)+div(gy+399,400)-80+gd+g_d_m[gm-1];let j_day=days+79,j_np=div(j_day,12053);j_day%=12053;jy+=33*j_np;let jm=(j_day<186)?1+div(j_day,31):7+div(j_day-186,30);let jd=1+(j_day<186?mod(j_day,31):mod(j_day-186,30));return [jy,jm,jd]}
+const JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['ش','ی','د','س','چ','پ','ج'];
+const WD_FULL=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+function isJLeap(y){const r=mod(y,33);return [1,5,9,13,17,22,26,30].includes(r)}
+function jMonthLen(jy,jm){return jm<=6?31:(jm<=11?30:(isJLeap(jy)?30:29))}
+function gregToJalali(gy,gm,gd){try{const d=new Date(gy,gm-1,gd);const fmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});const parts=fmt.formatToParts(d);let y=0,m=0,day=0;parts.forEach(p=>{if(p.type==='year')y=parseInt(p.value);if(p.type==='month')m=parseInt(p.value);if(p.type==='day')day=parseInt(p.value)});return [y,m,day]}catch(e){return toJalaali(gy,gm,gd)}}
+function todayJ(){const d=new Date();return gregToJalali(d.getFullYear(),d.getMonth()+1,d.getDate())}
+function jToKey(jy,jm,jd){return jy+'-'+String(jm).padStart(2,'0')+'-'+String(jd).padStart(2,'0')}
+function keyToJ(k){const [y,m,d]=k.split('-').map(Number);return [y,m,d]}
+function toGregorianJ(jy,jm,jd){const today=new Date();const [ty,tm,td]=gregToJalali(today.getFullYear(),today.getMonth()+1,today.getDate());function jDayNum(y,m,d){let n=0;for(let i=1;i<y;i++)n+=isJLeap(i)?366:365;for(let i=1;i<m;i++)n+=i<=6?31:(i<=11?30:(isJLeap(y)?30:29));n+=d-1;return n}const diff=jDayNum(jy,jm,jd)-jDayNum(ty,tm,td);const t=new Date(today);t.setDate(today.getDate()+diff);return [t.getFullYear(),t.getMonth()+1,t.getDate()]}
+function dayOfWeekJ(jy,jm,jd){const [gy,gm,gd]=toGregorianJ(jy,jm,jd);return (new Date(gy,gm-1,gd).getDay()+1)%7}
+function faDate(jy,jm,jd){return fa(jd)+' '+JM[jm-1]+' '+fa(jy)}
+
+function eventsOn(jy,jm,jd){const k=jToKey(jy,jm,jd);const res=[];S.events.forEach(ev=>{if(ev.date===k)res.push({type:ev.type||'ev',title:ev.title})});COURSES.forEach((c,i)=>PODS.forEach((p,j)=>{KINDS.forEach((kn,n)=>{const id=key(c,j,n);if(S.done[id]&&S.done[id+'|date']===k)res.push({type:'tk',title:kn+' '+c})})}));return res}
+function calEventsCount(jy,jm,jd){return eventsOn(jy,jm,jd).length}
+function addEventOn(jy,jm,jd){const title=prompt('عنوان رویداد (مثلاً امتحان ریاضی):');if(!title)return;S.events.push({date:jToKey(jy,jm,jd),title:title,type:'ev'});save();toast('رویداد اضافه شد');render()}
+function delEvent(idx){if(confirm('حذف شود؟')){S.events.splice(idx,1);save();render()}}
+function openDay(jy,jm,jd){const evs=eventsOn(jy,jm,jd);const dow=dayOfWeekJ(jy,jm,jd);const r=confirm('📅 '+faDate(jy,jm,jd)+'\n'+WD_FULL[dow]+'\n\n'+(evs.length?evs.map(e=>'• '+e.title).join('\n'):'رویدادی ثبت نشده.')+'\n\nبرای افزودن رویداد جدید OK بزن:');if(r)addEventOn(jy,jm,jd)}
+
+async function cloudPull(){if(!CLOUD_CONFIG.ENABLED||!CLOUD_CONFIG.BIN_ID)return null;try{const res=await fetch('https://api.jsonbin.io/v3/b/'+CLOUD_CONFIG.BIN_ID+'/latest',{headers:{'X-Master-Key':CLOUD_CONFIG.API_KEY}});if(!res.ok)return null;const data=await res.json();const rec=data.record||data;if(Array.isArray(rec))return rec;if(rec&&Array.isArray(rec.users))return rec.users;return []}catch(e){return null}}
+async function cloudPush(users){if(!CLOUD_CONFIG.ENABLED||!CLOUD_CONFIG.BIN_ID)return false;try{const res=await fetch('https://api.jsonbin.io/v3/b/'+CLOUD_CONFIG.BIN_ID,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':CLOUD_CONFIG.API_KEY},body:JSON.stringify({users:users})});return res.ok}catch(e){return false}}
+async function syncCloud(){if(!CLOUD_CONFIG.ENABLED)return;const cloud=await cloudPull();if(cloud===null)return;const map={};cloud.forEach(u=>{if(u&&u.phone)map[u.phone]=u});S.users.forEach(u=>{if(u&&u.phone){if(!map[u.phone])map[u.phone]=u;else if((u.points||0)>(map[u.phone].points||0))map[u.phone]=u}});S.users=Object.values(map);save();if(page==='members')render()}
+async function pushUserCloud(u){if(!CLOUD_CONFIG.ENABLED)return;const cloud=await cloudPull()||[];const idx=cloud.findIndex(x=>x.phone===u.phone);if(idx>=0)cloud[idx]=u;else cloud.push(u);await cloudPush(cloud)}
+
+let captchaAns='';
+function makeCaptcha(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let text='';for(let i=0;i<5;i++)text+=chars[Math.floor(Math.random()*chars.length)];captchaAns=text;const c=document.createElement('canvas');c.width=180;c.height=60;const ctx=c.getContext('2d');const g=ctx.createLinearGradient(0,0,180,60);g.addColorStop(0,'#eef2ff');g.addColorStop(1,'#e0e7ff');ctx.fillStyle=g;ctx.fillRect(0,0,180,60);for(let i=0;i<6;i++){ctx.strokeStyle=`rgba(${80+Math.random()*80},${70+Math.random()*80},${180+Math.random()*70},.5)`;ctx.lineWidth=1+Math.random()*2;ctx.beginPath();ctx.moveTo(Math.random()*180,Math.random()*60);ctx.lineTo(Math.random()*180,Math.random()*60);ctx.stroke()}for(let i=0;i<40;i++){ctx.fillStyle=`rgba(${60+Math.random()*120},${60+Math.random()*120},${200+Math.random()*50},.4)`;ctx.beginPath();ctx.arc(Math.random()*180,Math.random()*60,1+Math.random()*2,0,7);ctx.fill()}ctx.textBaseline='middle';for(let i=0;i<text.length;i++){ctx.save();const x=18+i*32+Math.random()*6;const y=30+(Math.random()*10-5);ctx.translate(x,y);ctx.rotate((Math.random()*0.5-0.25));ctx.font=`bold ${26+Math.random()*6}px Arial, sans-serif`;ctx.fillStyle=`hsl(${220+Math.random()*60},70%,${30+Math.random()*20}%)`;ctx.fillText(text[i],0,0);ctx.restore()}ctx.strokeStyle='rgba(79,70,229,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,30+Math.random()*10);ctx.bezierCurveTo(60,10,120,50,170,30);ctx.stroke();return c.toDataURL('image/png')}
+function refreshCaptcha(){const img=$('captchaImg');if(img){img.src=makeCaptcha();const inp=$('captchaInput');if(inp)inp.value=''}}
+
+let page='home',arg=[];
+function go(p,...a){page=p;arg=a;render();scrollTo(0,0);unlockAudio()}
+function render(){
+  apply();
+  if(!S.user&&!['home','login'].includes(page))page='home';
+  $('nav').innerHTML=S.user?(page!='dash'?`<button class="alt" onclick="go('dash')">داشبورد</button>`:''):`<button onclick="go('login')">ورود / ثبت‌نام</button>`;
+  $('app').innerHTML=V[page](...arg);
+  if(page==='login'&&arg[0]===2){refreshCaptcha()}
+  if(page==='games'){pkInit()}
+}
+
+function registerUser(u){
+  const idx=S.users.findIndex(x=>x.phone===u.phone);
+  const [ty,tm,td]=todayJ();
+  const rec={name:u.name,phone:u.phone,school:u.school,major:u.major,grade:u.grade,joined:jToKey(ty,tm,td),lastSeen:new Date().toISOString(),points:S.points||0,exams:S.results.length||0,avg:S.results.length?Math.round(S.results.reduce((a,r)=>a+r.p,0)/S.results.length):0};
+  if(idx>=0){S.users[idx]=Object.assign(S.users[idx],{name:rec.name,school:rec.school,major:rec.major,grade:rec.grade,lastSeen:rec.lastSeen})}
+  else{S.users.push(rec)}
+  updateMyStats();save();pushUserCloud(rec);
+}
+function updateMyStats(){
+  if(!S.user)return;
+  const idx=S.users.findIndex(x=>x.phone===S.user.phone);
+  if(idx>=0){S.users[idx].points=S.points;S.users[idx].exams=S.results.length;S.users[idx].avg=S.results.length?Math.round(S.results.reduce((a,r)=>a+r.p,0)/S.results.length):0;S.users[idx].lastSeen=new Date().toISOString()}
+}
+
+let code='',temp={};
+function sendCode(){
+  const name=$('name').value.trim(),phone=en($('phone').value);
+  if(!name)return $('msg').textContent='نام خود را وارد کنید.';
+  if(!/^09\d{9}$/.test(phone))return $('msg').textContent='شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.';
+  const schoolSel=$('schoolSel')?$('schoolSel').value:'';
+  const customSchool=$('schoolCustom')?$('schoolCustom').value.trim():'';
+  temp={name,phone,school:(customSchool||schoolSel||SCHOOL),major:$('major').value,grade:$('grade').value};
+  newCode();go('login',2);
+}
+function newCode(){code=String(Math.floor(1000+Math.random()*9000));refreshCaptcha();toast('کد آزمایشی: '+code)}
+function verify(){
+  if(en($('otp').value)!==code)return $('msg').textContent='کد وارد شده درست نیست.';
+  const cap=$('captchaInput').value.trim().toUpperCase();
+  if(cap!==captchaAns)return $('msg').textContent='کد تصویر اشتباه است. دوباره تلاش کنید.';
+  S.user=temp;registerUser(temp);save();toast('خوش آمدید!');go('dash');
+}
+
+function earnedList(){return S.earnedBadges||[]}
+function checkBadges(){
+  let newOnes=[];
+  BADGES.forEach(b=>{
+    if(!earnedList().includes(b.id) && b.check(S)){
+      S.earnedBadges=S.earnedBadges||[];
+      S.earnedBadges.push(b.id);
+      newOnes.push(b);
+    }
+  });
+  if(newOnes.length){save();newOnes.forEach(b=>toast(`${b.icon} نشان جدید: ${b.name}!`))}
+}
+
+const DAILY_TASKS=[
+  {id:'read3',title:'امروز ۳ محتوای درسی بخون',desc:'فیلم یا جزوه یا تمرین',goal:3,unit:'محتوا',reward:5},
+  {id:'exam1',title:'یه آزمون پنالتی بزن',desc:'هر نتیجه‌ای قبول است',goal:1,unit:'آزمون',reward:4},
+  {id:'goal5',title:'۵ گل پنالتی بزن',desc:'حتی در چند دست',goal:5,unit:'گل',reward:6},
+  {id:'fav2',title:'۲ محتوای دلخواه ذخیره کن',desc:'روی ☆ بزن',goal:2,unit:'علاقه‌مندی',reward:3},
+  {id:'done2',title:'۲ پودمان رو کامل کن',desc:'۱۰۰٪ کن',goal:2,unit:'پودمان',reward:7},
+  {id:'visit',title:'از بخش «درباره ما» دیدن کن',desc:'ما رو بشناس',goal:1,unit:'بازدید',reward:2}
+];
+function pickDaily(){
+  const [ty,tm,td]=todayJ();
+  const keyStr=jToKey(ty,tm,td);
+  if(!S.daily || S.daily.date!==keyStr){
+    const t=DAILY_TASKS[Math.floor(Math.random()*DAILY_TASKS.length)];
+    S.daily={date:keyStr,taskId:t.id,progress:0,claimed:false};
+    save();
+  }
+}
+function dailyTask(){return DAILY_TASKS.find(t=>t.id===(S.daily&&S.daily.taskId))}
+function bumpDaily(unit){
+  pickDaily();
+  const t=dailyTask();if(!t||S.daily.claimed)return;
+  if(t.unit===unit && S.daily.progress<t.goal){
+    S.daily.progress++;
+    if(S.daily.progress>=t.goal){
+      S.daily.claimed=true;
+      S.dailyDone=(S.dailyDone||0)+1;
+      addPoints(t.reward,'🎯 چالش روزانه');
+      toast('🎯 چالش روزانه کامل شد! +'+fa(t.reward)+' امتیاز');
+    }
+    save();
+  }
+}
+
+const BALL_STYLES=[
+  {emoji:'⚽',bg:'radial-gradient(circle at 32% 28%,#fff 0%,#f1f5f9 30%,#cbd5e1 65%,#94a3b8 100%)'},
+  {emoji:'🔥',bg:'radial-gradient(circle at 32% 28%,#fff7ed 0%,#fed7aa 30%,#f97316 65%,#c2410c 100%)'},
+  {emoji:'⚡',bg:'radial-gradient(circle at 32% 28%,#fef9c3 0%,#fde047 30%,#eab308 65%,#a16207 100%)'},
+  {emoji:'💎',bg:'radial-gradient(circle at 32% 28%,#e0f2fe 0%,#7dd3fc 30%,#0ea5e9 65%,#0369a1 100%)'},
+  {emoji:'🏆',bg:'radial-gradient(circle at 32% 28%,#fef3c7 0%,#fcd34d 30%,#d97706 65%,#78350f 100%)'}
+];
+let PK={active:false,shots:0,maxShots:5,goals:0,history:[],aiming:true,ballInPlay:false,streak:0,bestStreak:0,timer:null,timerVal:0,difficulty:0};
+function pkInit(){PK={active:false,shots:0,maxShots:5,goals:0,history:[],aiming:true,ballInPlay:false,streak:0,bestStreak:0,timer:null,timerVal:0,difficulty:0};pkReset()}
+function pkReset(){
+  PK.shots=0;PK.goals=0;PK.history=[];PK.aiming=true;PK.ballInPlay=false;PK.streak=0;PK.bestStreak=0;PK.difficulty=0;
+  pkUpdateHud();pkRenderDots();pkSpawnTargets();
+  const b=$('pkBall'),k=$('keeper'),m=$('pkMsg'),t=$('pkTimer');
+  if(b){b.style.transition='none';b.style.bottom='10%';b.style.left='50%';b.style.transform='translate(-50%,0) scale(1)';b.style.opacity='1'}
+  if(k){k.className='';k.style.left='50%'}
+  if(m){m.className='';m.textContent=''}
+  if(t){t.classList.remove('show');clearInterval(PK.timer)}
+  setTimeout(()=>{const b2=$('pkBall');if(b2)b2.style.transition=''},50);
+  const bs=BALL_STYLES[S.pkBall||0];
+  if(b){b.style.background=bs.bg;b.style.fontSize='1.4rem'}
+  const bi=$('pkBallInner');if(bi)bi.textContent=bs.emoji;
+}
+function pkUpdateHud(){
+  const s=$('pkScore'),h=$('pkHist'),st=$('pkStreak');
+  if(s)s.textContent=fa(PK.goals)+' / '+fa(PK.shots);
+  if(h)h.textContent=fa(PK.shots)+' از '+fa(PK.maxShots);
+  if(st){st.textContent='× '+fa(PK.streak);st.parentElement.style.display=PK.streak>1?'block':'none'}
+}
+function pkRenderDots(){
+  const c=$('pkDots');if(!c)return;
+  let html='';
+  for(let i=0;i<PK.maxShots;i++){
+    const cls=i<PK.history.length?(PK.history[i]?'goal':'miss'):'';
+    html+=`<div class="pk-dot ${cls}"></div>`;
+  }
+  c.innerHTML=html;
+}
+function pkSpawnTargets(){
+  document.querySelectorAll('.target').forEach(t=>t.remove());
+  const field=$('pkField');if(!field)return;
+  const difficulty=Math.min(PK.goals,4);
+  const positions=[
+    {l:'30%',t:'12%'},{l:'44%',t:'10%'},{l:'58%',t:'10%'},{l:'70%',t:'14%'},
+    {l:'38%',t:'26%'},{l:'54%',t:'26%'},{l:'24%',t:'24%'},{l:'76%',t:'24%'}
+  ];
+  const count=Math.max(2,5-difficulty);
+  const pick=positions.sort(()=>Math.random()-.5).slice(0,count);
+  pick.forEach((p,i)=>{
+    const el=document.createElement('div');
+    el.className='target';
+    el.style.left=p.l;el.style.top=p.t;
+    if(difficulty>=3){el.style.width='28px';el.style.height='28px';el.style.fontSize='.7rem'}
+    el.textContent='🎯';
+    el.dataset.idx=i;
+    el.addEventListener('click',ev=>{ev.stopPropagation();pkShoot(p.l,p.t)});
+    field.appendChild(el);
+  });
+  pkStartTimer();
+}
+function pkStartTimer(){
+  clearInterval(PK.timer);
+  PK.timerVal=3.0;
+  const wrap=$('pkTimer'),bar=$('pkTimerBar');
+  if(!wrap||!bar)return;
+  wrap.classList.add('show');
+  bar.style.width='100%';
+  PK.timer=setInterval(()=>{
+    PK.timerVal-=0.05;
+    bar.style.width=Math.max(0,PK.timerVal/3*100)+'%';
+    if(PK.timerVal<=0){
+      clearInterval(PK.timer);
+      wrap.classList.remove('show');
+      if(PK.aiming&&!PK.ballInPlay){
+        PK.aiming=false;
+        pkShowMsg('⏰ دیر شد!','miss');
+        sfxMiss();
+        PK.shots++;PK.history.push(false);PK.streak=0;
+        pkUpdateHud();pkRenderDots();
+        setTimeout(()=>{
+          if(PK.shots>=PK.maxShots)pkEndGame();
+          else{pkSpawnTargets()}
+        },1400);
+      }
+    }
+  },50);
+}
+function pkShoot(aimL,aimT){
+  if(PK.ballInPlay||!PK.aiming)return;
+  if(PK.shots>=PK.maxShots){toast('بازی تمام شد! دوباره شروع کن');return}
+  PK.aiming=false;PK.ballInPlay=true;
+  clearInterval(PK.timer);
+  const timerWrap=$('pkTimer');if(timerWrap)timerWrap.classList.remove('show');
+  document.querySelectorAll('.target').forEach(t=>t.classList.add('gone'));
+  const k=$('keeper');
+  const smartChance=Math.min(0.3+PK.goals*0.12,0.75);
+  const aimX=parseFloat(aimL);
+  let keeperLeft,keeperClass;
+  if(Math.random()<smartChance){
+    const guess=Math.max(15,Math.min(85,aimX+(Math.random()*20-10)));
+    if(guess<38){keeperLeft=guess+'%';keeperClass='dive-l'}
+    else if(guess>62){keeperLeft=guess+'%';keeperClass='dive-r'}
+    else if(Math.random()<0.5){keeperLeft='50%';keeperClass='dive-h'}
+    else{keeperLeft='50%';keeperClass='dive-c'}
+  }else{
+    const diveSide=Math.random();
+    if(diveSide<0.33){keeperLeft='22%';keeperClass='dive-l'}
+    else if(diveSide<0.66){keeperLeft='78%';keeperClass='dive-r'}
+    else if(diveSide<0.85){keeperLeft='50%';keeperClass='dive-c'}
+    else{keeperLeft='50%';keeperClass='dive-h'}
+  }
+  k.className=keeperClass;k.style.left=keeperLeft;
+  const b=$('pkBall');
+  const field=$('pkField');
+  const fw=field.clientWidth,fh=field.clientHeight;
+  const targetX=aimX/100*fw;
+  const targetY=parseFloat(aimT)/100*fh;
+  b.style.transition='all .65s cubic-bezier(.25,.8,.4,1)';
+  b.style.left=targetX+'px';
+  b.style.bottom=(fh-targetY-30)+'px';
+  b.style.transform='translate(-50%,0) scale(.55) rotate(720deg)';
+  sfxKick();
+  setTimeout(()=>{
+    const keeperX=parseFloat(keeperLeft);
+    const keeperY=keeperClass==='dive-h'?12:25;
+    const dy=Math.abs(parseFloat(aimT)-keeperY);
+    const dx=Math.abs(aimX-keeperX);
+    const saved=(dx<12&&dy<14);
+    PK.shots++;
+    if(saved){
+      PK.history.push(false);PK.streak=0;
+      pkShowMsg('🧤 مهار شد!','miss');
+      pkSpark(targetX,targetY,'#f87171');
+      sfxMiss();
+    }else{
+      PK.goals++;PK.streak++;
+      if(PK.streak>PK.bestStreak)PK.bestStreak=PK.streak;
+      PK.history.push(true);
+      pkSpark(targetX,targetY,'#86efac');
+      bumpDaily('گل');
+      if(PK.streak>=3){
+        pkShowMsg('🔥 استریک ×'+fa(PK.streak)+'!','streak');
+        sfxStreak();addPoints(4,'🔥 استریک گل');
+      }else{
+        pkShowMsg('⚽ گــل!','goal');
+        sfxGoal();addPoints(2,'گل پنالتی');
+      }
+    }
+    PK.aiming=true;PK.ballInPlay=false;
+    pkUpdateHud();pkRenderDots();
+    setTimeout(()=>{
+      if(PK.shots>=PK.maxShots)pkEndGame();
+      else{
+        setTimeout(()=>{
+          const b2=$('pkBall'),k2=$('keeper'),m2=$('pkMsg');
+          if(b2){b2.style.transition='none';b2.style.bottom='10%';b2.style.left='50%';b2.style.transform='translate(-50%,0) scale(1)'}
+          if(k2){k2.className='';k2.style.left='50%'}
+          if(m2){m2.textContent='';m2.className=''}
+          setTimeout(()=>{const b3=$('pkBall');if(b3)b3.style.transition=''},50);
+          pkSpawnTargets();
+        },1200);
+      }
+    },900);
+  },700);
+}
+function pkEndGame(){
+  const msg=$('pkMsg');
+  if(msg){msg.textContent='🏁 پایان!';msg.className='show goal'}
+  sfxWin();
+  if(PK.goals>S.pkBest){S.pkBest=PK.goals;toast('🏆 رکورد جدید: '+fa(PK.goals)+' گل!')}
+  S.pkTotalGoals=(S.pkTotalGoals||0)+PK.goals;
+  S.pkTotalShots=(S.pkTotalShots||0)+PK.shots;
+  bumpDaily('آزمون');
+  if(S.user&&PK.goals>0){
+    const rec={name:S.user.name,phone:S.user.phone,school:S.user.school,goals:PK.goals};
+    S.pkRecords=S.pkRecords||[];
+    const ri=S.pkRecords.findIndex(x=>x.phone===S.user.phone);
+    if(ri>=0 && PK.goals>S.pkRecords[ri].goals)S.pkRecords[ri]=rec;
+    else if(ri<0)S.pkRecords.push(rec);
+  }
+  updateMyStats();checkBadges();save();
+  setTimeout(()=>{
+    const m2=$('pkMsg');
+    if(m2){m2.textContent='';m2.className=''}
+    const b2=$('pkBall'),k2=$('keeper');
+    if(b2){b2.style.transition='none';b2.style.bottom='10%';b2.style.left='50%';b2.style.transform='translate(-50%,0) scale(1)'}
+    if(k2){k2.className='';k2.style.left='50%'}
+    const btn=$('pkRestart');if(btn)btn.style.display='inline-block';
+  },1800);
+}
+function pkShowMsg(txt,cls){const m=$('pkMsg');if(!m)return;m.textContent=txt;m.className='show '+cls;setTimeout(()=>{if(m){m.textContent='';m.className=''}},900)}
+function pkSpark(x,y,color){const f=$('pkField');if(!f)return;for(let i=0;i<14;i++){const s=document.createElement('div');s.className='pk-spark';s.style.left=x+'px';s.style.top=y+'px';s.style.background=color;const a=Math.random()*Math.PI*2,d=30+Math.random()*60;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');f.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function pkStartNew(){const btn=$('pkRestart');if(btn)btn.style.display='none';pkReset();sfxClick();toast('بازی جدید شروع شد! ⚽')}
+function pkSetBall(i){S.pkBall=i;save();sfxClick();pkReset();render();toast('توپ تغییر کرد!')}
+
+const V={
+home:()=>`<div class="hero">
+  <img class="hero-logo" src="logo.jpg" alt="لوگوی هنرستان" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230b2545%22 stroke=%22%23d4af37%22 stroke-width=%224%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23d4af37%22%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E'">
+  <h1>نکستا</h1>
+  <div class="sub">یادگیری منظم، تعاملی و مخصوص هنرجویان هنرستان</div>
+  <button class="alt" onclick="go('${S.user?'dash':'login'}')">شروع یادگیری</button>
+</div>
+<div class="grid">${[['📚','درس‌های پودمانی'],['🎬','فیلم و جزوه'],['📝','آزمون آنلاین'],['📅','تقویم درسی'],['👨‍🏫','معلمان'],['🎮','بازی پنالتی']].map(x=>tile("go('login')",...x)).join('')}</div>`,
+
+login:(step=1)=>step==1?`<div class="card"><h2>ورود / ثبت‌نام</h2>
+<label>نام و نام خانوادگی<input id="name"></label>
+<label>شماره همراه<input id="phone" inputmode="numeric" placeholder="09123456789"></label>
+<label>مدرسه<select id="schoolSel" onchange="if(this.value==='__other__'){document.getElementById('customWrap').style.display='block'}else{document.getElementById('customWrap').style.display='none'}">
+  <option value="${SCHOOL}">${SCHOOL}</option>
+  <option value="__other__">سایر مدارس...</option>
+</select></label>
+<div id="customWrap" style="display:none"><label>نام مدرسه خودت رو بنویس<input id="schoolCustom" placeholder="مثلاً هنرستان ..."></label></div>
+<label>رشته<select id="major"><option>شبکه و نرم‌افزار رایانه</option><option>سایر رشته‌ها</option></select></label>
+<label>پایه<select id="grade"><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></label>
+<div id="msg" class="err"></div><button onclick="sendCode()">دریافت کد تأیید</button></div>`
+:`<div class="card"><h2>کد تأیید</h2><p class="muted">نسخه آزمایشی است و پیامک ارسال نمی‌شود. کد شما: <b>${code}</b></p>
+<input id="otp" inputmode="numeric" maxlength="4" placeholder="کد ۴ رقمی">
+<label>کد تصویر را وارد کنید (ضد ربات)</label>
+<div class="captcha-box">
+  <img id="captchaImg" class="captcha-img" src="${makeCaptcha()}" alt="captcha" onclick="refreshCaptcha()">
+  <button class="captcha-refresh" onclick="refreshCaptcha()" title="تصویر جدید">🔄</button>
+</div>
+<input id="captchaInput" maxlength="5" placeholder="مثلاً A7K9P" style="text-transform:uppercase" autocomplete="off">
+<div id="msg" class="err"></div>
+<button onclick="verify()">تأیید و ورود</button><button class="alt" onclick="newCode();go('login',2)">ارسال مجدد</button><button class="alt" onclick="go('login')">بازگشت</button></div>`,
+
+dash:()=>{
+  const u=S.user,r=S.recent[0];const [ty,tm,td]=todayJ();
+  updateMyStats();save();pickDaily();
+  const t=dailyTask();const p=S.daily.progress;const goal=t.goal;
+  const pc=Math.min(100,Math.round(p*100/goal));
+  const earned=earnedList().length;
+  return `<div class="card row"><div><h2>سلام ${esc(u.name)} 👋</h2><div class="muted">${esc(u.school)} · ${esc(u.major)} · پایه ${esc(u.grade)}</div></div><div>⭐ ${fa(S.points)} امتیاز</div></div>
+  <div class="cal-today-card"><b>📅 امروز: ${faDate(ty,tm,td)}</b><div style="opacity:.9;margin-top:4px">${WD_FULL[dayOfWeekJ(ty,tm,td)]} · ${fa(calEventsCount(ty,tm,td))} رویداد</div></div>
+  <div class="daily-card">
+    <h2>🎯 چالش امروز</h2>
+    <div class="challenge">${t.title}</div>
+    <div class="muted" style="color:#fff;opacity:.9">${t.desc}</div>
+    ${bar(pc)}
+    <div class="row" style="margin-top:8px">
+      <span class="reward">${fa(p)} / ${fa(goal)} ${t.unit} · جایزه: +${fa(t.reward)} امتیاز</span>
+      ${S.daily.claimed?'<span>✅ کامل شد</span>':'<span>⏳ ادامه بده</span>'}
+    </div>
+  </div>
+  ${r?`<div class="card row"><span>ادامه آخرین درس: ${COURSES[r[0]]}، ${PODS[r[1]]}</span><button onclick="go('pod',${r[0]},${r[1]})">ادامه</button></div>`:''}
+  <div class="card row"><span>🏅 نشان‌های کسب‌شده: <b>${fa(earned)}</b> از ${fa(BADGES.length)}</span><button class="alt" onclick="go('badges')">مشاهده</button></div>
+  <div class="grid">${MENU.map(m=>tile(`go('${m[0]}')`,m[1],m[2])).join('')}</div>`;
+},
+
+about:()=>`<div class="about-hero">
+  <h1>📚 درباره ما</h1>
+  <p style="opacity:.95">نکستا، ساخته‌ی یه تیم سه‌نفره از هنرستان شهید مطهری برازجان</p>
+  <div class="about-school">🏫 ${SCHOOL}</div>
+</div>
+<div class="card">
+  <h2>👥 تیم سازنده</h2>
+  <div class="member-card leader">
+    <div class="member-av">ر</div>
+    <div class="member-info">
+      <div class="member-name">رامین چادری</div>
+      <div class="member-role">سازنده و مدیر گروه</div>
+      <span class="member-tag">👑 سازنده اصلی</span>
+    </div>
+  </div>
+  <div class="member-card">
+    <div class="member-av">ا</div>
+    <div class="member-info">
+      <div class="member-name">امیر علی جوهری</div>
+      <div class="member-role">همکار در طراحی و توسعه</div>
+      <span class="member-tag">🎓 هم‌تیمی</span>
+    </div>
+  </div>
+  <div class="member-card">
+    <div class="member-av">ع</div>
+    <div class="member-info">
+      <div class="member-name">علیرضا حسین زاده</div>
+      <div class="member-role">همکار در ایده و محتوا</div>
+      <span class="member-tag">🎓 هم‌تیمی</span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h2>🎓 داستان نکستا</h2>
+  <p>ما سه تا دانش‌آموز از هنرستان شهید مطهری برازجان هستیم که تصمیم گرفتیم یه پلتفرم آموزشی بسازیم تا یادگیری برای هنرجویان هنرستان جذاب‌تر و منظم‌تر بشه.</p>
+  <p style="margin-top:8px">نکستا یه پروژه‌ی دانش‌آموزی اما با یه هدف بزرگه: کمک به هم‌مدرسه‌ای‌هامون برای یادگیری بهتر، آزمون و بازی.</p>
+</div>
+<div class="card">
+  <h2>💡 ارزش‌های ما</h2>
+  <p>🎯 یادگیری منظم و هدفمند</p>
+  <p>🤝 کار تیمی و دوستی</p>
+  <p>📚 عشق به علم و مدرسه</p>
+  <p>🚀 تلاش برای بهتر شدن هر روز</p>
+</div>
+<div class="card">
+  <h2>📬 ارتباط با ما</h2>
+  <p class="muted">اگه پیشنهاد یا انتقادی داری، از بخش «پشتیبانی» بهمون پیام بده 💬</p>
+  <button onclick="go('support')">رفتن به پشتیبانی</button>
+</div>`,
+
+badges:()=>{
+  const earned=earnedList();
+  return `<h1>🏅 نشان‌های من</h1>
+  <div class="card"><p>تا الان <b>${fa(earned.length)}</b> نشان از ${fa(BADGES.length)} نشان رو گرفتی!</p>${bar(Math.round(earned.length*100/BADGES.length))}</div>
+  <div class="badges-grid">
+    ${BADGES.map(b=>{
+      const ok=earned.includes(b.id);
+      return `<div class="badge-card ${ok?'unlocked':'locked'}">
+        <span class="badge-icon">${ok?b.icon:'🔒'}</span>
+        <div class="badge-name">${b.name}</div>
+        <div class="badge-desc">${b.desc}</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+},
+
+members:()=>{syncCloud();const users=[...S.users].sort((a,b)=>(b.points||0)-(a.points||0));const total=users.length;const totalPoints=users.reduce((a,u)=>a+(u.points||0),0);const totalExams=users.reduce((a,u)=>a+(u.exams||0),0);
+return `<h1>👥 اعضای نکستا</h1>
+<div class="stat-grid"><div class="stat-box"><b>${fa(total)}</b><span>نفر عضو</span></div><div class="stat-box"><b>${fa(totalPoints)}</b><span>مجموع امتیاز</span></div><div class="stat-box"><b>${fa(totalExams)}</b><span>آزمون داده‌شده</span></div></div>
+<div class="card"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">🏆 جدول امتیازات</h2><button class="alt" onclick="refreshMembers()">🔄 بروزرسانی</button></div>
+${users.length?users.map((u,i)=>{const isMe=S.user&&u.phone===S.user.phone;const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';const initial=u.name?u.name.trim().charAt(0):'?';const [jy,jm,jd]=u.joined?keyToJ(u.joined):[0,0,0];
+return `<div class="u-row"><div class="u-avatar" style="${isMe?'background:linear-gradient(135deg,#15803d,#22c55e)':''}">${esc(initial)}</div><div class="u-info"><b>${esc(u.name)} ${isMe?'<span class="badge">شما</span>':''}</b><div class="muted">${esc(u.school||'')} · پایه ${esc(u.grade||'')}</div><div class="muted">عضو از ${faDate(jy,jm,jd)} · ${fa(u.points||0)} امتیاز · ${fa(u.exams||0)} آزمون</div></div><div style="font-size:1.5rem">${medal}</div></div>`}).join(''):'<p class="muted">هنوز کسی ثبت‌نام نکرده.</p>'}</div>
+<div class="card"><h2>🔍 جست‌وجوی اعضا</h2><input id="uSearch" placeholder="نام یا شماره..." oninput="filterMembers()"><div id="uFiltered"></div></div>`},
+
+calendar:()=>{
+  const [ty,tm,td]=todayJ();
+  const startCol=dayOfWeekJ(calY,calM,1);
+  const len=jMonthLen(calY,calM);
+  let cells='';
+  for(let i=0;i<startCol;i++)cells+='<div class="cal-cell empty"></div>';
+  for(let d=1;d<=len;d++){
+    const evs=eventsOn(calY,calM,d);
+    const isToday=(calY===ty&&calM===tm&&d===td);
+    const dow=dayOfWeekJ(calY,calM,d);
+    const isFri=(dow===6);
+    const evHtml=evs.slice(0,2).map(e=>`<div class="cal-ev ${e.type}">${esc(e.title)}</div>`).join('');
+    cells+=`<div class="cal-cell ${isToday?'today':''} ${isFri?'fri':''}" onclick="openDay(${calY},${calM},${d})">
+      <div class="cal-day">${fa(d)}</div>
+      <div class="cal-greg">${toGregorianJ(calY,calM,d).join('-').slice(5)}</div>
+      <div class="cal-day-events">${evHtml}</div>
+    </div>`;
+  }
+  const wdHtml=WD.map((w,i)=>`<div class="cal-wd ${i===6?'fri':''}">${w}</div>`).join('');
+  const monthEvents=S.events.filter(e=>{const [y,m,d]=keyToJ(e.date);return y===calY&&m===calM}).sort((a,b)=>a.date.localeCompare(b.date));
+  return `<h1>📅 تقویم درسی</h1>
+  <div class="card">
+    <div class="cal-head">
+      <div class="cal-title">${JM[calM-1]} ${fa(calY)}</div>
+      <div class="cal-nav">
+        <button class="alt" onclick="calPrev()">◀ ماه قبل</button>
+        <button onclick="calGoToday()">امروز</button>
+        <button class="alt" onclick="calNext()">ماه بعد ▶</button>
+      </div>
+    </div>
+    <div class="cal-grid">${wdHtml}${cells}</div>
+  </div>
+  <div class="card">
+    <h2>رویدادهای این ماه</h2>
+    ${monthEvents.length?monthEvents.map((e,i)=>{
+      const [y,m,d]=keyToJ(e.date);
+      return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+        <span>${faDate(y,m,d)} · ${esc(e.title)}</span>
+        <button class="alt" onclick="delEvent(${S.events.indexOf(e)})">حذف</button>
+      </div>`;
+    }).join(''):'<p class="muted">رویدادی ثبت نشده. روی روزها بزن تا اضافه کنی.</p>'}
+  </div>`;
+},
+
+teachers:()=>{
+  return `<div class="teachers-hero">
+    <h1>👨‍🏫 معلمان مدرسه</h1>
+    <div class="sub">${SCHOOL}</div>
+  </div>
+  <div class="principal-card">
+    <div class="principal-av">${PRINCIPAL.initial}</div>
+    <div class="principal-info">
+      <div class="principal-name">${PRINCIPAL.name}</div>
+      <div class="principal-role">${PRINCIPAL.role}</div>
+      <span class="principal-tag">👑 مدیر مدرسه</span>
+    </div>
+  </div>
+  <div class="teachers-grid">
+    ${TEACHERS.map(t=>`
+      <div class="teacher-card">
+        <div class="teacher-av" style="background:${t.color}">${t.initial}</div>
+        <div class="teacher-name">${esc(t.name)}</div>
+        <div class="teacher-subj">${esc(t.subj)}</div>
+      </div>
+    `).join('')}
+  </div>`;
+},
+
+courses:()=>`<h1>درس‌های من</h1>${[['درس‌های عمومی',GENERAL],['درس‌های تخصصی',SPECIAL]].map(g=>`<h2>${g[0]}</h2><div class="grid">${g[1].map(c=>`<div class="card tile" onclick="go('course',${COURSES.indexOf(c)})"><h3>${c}</h3>${bar(pct(c))}<div class="muted">${fa(pct(c))}٪</div></div>`).join('')}</div>`).join('')}`,
+course:i=>`<h1>${COURSES[i]}</h1>${PODS.map((p,j)=>`<div class="card tile" onclick="go('pod',${i},${j})"><div class="row"><h3>${p}</h3><span class="muted">${status(COURSES[i],j)}</span></div>${bar(pct(COURSES[i],j))}</div>`).join('')}<button class="alt" onclick="go('courses')">بازگشت</button>`,
+pod:(i,j)=>{const c=COURSES[i];S.seen[c+'|'+j]=1;S.recent=[[i,j]];save();return `<h1>${c} · ${PODS[j]}</h1><div class="card"><h3>معرفی پودمان</h3><p class="muted">در این پودمان فیلم، جزوه و تمرین‌های مربوط به ${c} قرار می‌گیرد.</p>${bar(pct(c,j))}${status(c,j)}</div>${KINDS.map((k,n)=>{const id=key(c,j,n);return `<div class="card row"><span>${['🎬','📄','✏️'][n]} ${k} ${PODS[j]}</span><span><button class="alt" onclick="fav('${id}')">${S.favs.includes(id)?'★':'☆'}</button><button onclick="finish('${id}')">${S.done[id]?'✅ انجام شد':'ثبت تکمیل'}</button></span></div>`}).join('')}<button onclick="start(${i},${j})">📝 آزمون پایانی پودمان</button><button class="alt" onclick="go('course',${i})">بازگشت</button>`},
+
+files:()=>`<h1>فیلم‌ها و جزوه‌های من</h1><input id="q" placeholder="جست‌وجو..." oninput="list()"><select id="fk" onchange="list()"><option value="">همه محتواها</option>${KINDS.map((k,n)=>`<option value="${n}">${k}</option>`).join('')}<option value="f">ذخیره‌شده</option></select><select id="fc" onchange="list()"><option value="">همه درس‌ها</option>${COURSES.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select><select id="fp" onchange="list()"><option value="">همه پودمان‌ها</option>${PODS.map((p,i)=>`<option value="${i}">${p}</option>`).join('')}</select><select id="so" onchange="list()"><option value="new">جدیدترین‌ها</option><option value="old">قدیمی‌ترین‌ها</option></select><div id="list">${items()}</div>`,
+exams:()=>`<h1>نمونه‌سؤالات و آزمون‌ها</h1>${[['درس‌های عمومی',GENERAL],['درس‌های تخصصی',SPECIAL]].map(g=>`<h2>${g[0]}</h2><div class="grid">${g[1].map(c=>tile(`go('epods',${COURSES.indexOf(c)})`,'📝',c)).join('')}</div>`).join('')}<h2>سابقه آزمون‌ها</h2>${S.results.length?S.results.map(r=>`<div class="card row"><span>${r.t}</span><b>${fa(r.p)}٪</b></div>`).join(''):'<p class="muted">هنوز آزمونی نداده‌اید.</p>'}`,
+epods:i=>`<h1>آزمون ${COURSES[i]}</h1>${PODS.map((p,j)=>`<div class="card row"><span>${p}<div class="muted">${fa((QUIZ[COURSES[i]]||QUIZ.default).length)} سؤال · بدون محدودیت زمان</div></span><button onclick="start(${i},${j})">شروع</button></div>`).join('')}`,
+quiz:()=>{const q=Q.qs[Q.n],done=Q.ans.filter(a=>a!==null).length;return `<div class="card"><div class="muted">${Q.t} · سؤال ${fa(Q.n+1)} از ${fa(Q.qs.length)} · پاسخ‌داده‌شده: ${fa(done)}</div><h2>${q[0]}</h2>${q[1].map((o,k)=>`<button class="opt ${Q.ans[Q.n]===k?'sel':''}" onclick="Q.ans[Q.n]=${k};render()">${o}</button>`).join('')}<button class="alt" ${Q.n?'':'disabled'} onclick="Q.n--;render()">قبلی</button><button class="alt" ${Q.n<Q.qs.length-1?'':'disabled'} onclick="Q.n++;render()">بعدی</button><button onclick="end()">پایان آزمون</button></div>`},
+result:()=>{const ok=Q.qs.filter((q,i)=>Q.ans[i]===q[2]).length,empty=Q.ans.filter(a=>a===null).length;return `<div class="card"><h2>نتیجه آزمون</h2><p class="ok">صحیح: ${fa(ok)}</p><p class="err">غلط: ${fa(Q.qs.length-ok-empty)}</p><p>بدون پاسخ: ${fa(empty)}</p><h1>${fa(Math.round(ok*100/Q.qs.length))}٪</h1></div>${Q.qs.map((q,i)=>Q.ans[i]===q[2]?'':`<div class="card"><b>مرور کنید:</b> ${q[0]}<div class="ok">پاسخ درست: ${q[1][q[2]]}</div></div>`).join('')}<button onclick="go('exams')">بازگشت به آزمون‌ها</button>`},
+progress:()=>{const done=COURSES.filter(c=>pct(c)==100).length,doing=COURSES.filter(c=>pct(c)>0&&pct(c)<100).length,n=S.results.length,avg=n?Math.round(S.results.reduce((a,r)=>a+r.p,0)/n):0,weak=[...new Set(S.results.filter(r=>r.p<60).map(r=>r.t))];return `<h1>پیشرفت تحصیلی</h1><div class="card"><p>درس‌های تکمیل‌شده: ${fa(done)}</p><p>در حال یادگیری: ${fa(doing)}</p><p>آزمون‌های داده‌شده: ${fa(n)}</p>${n?`<p>میانگین پاسخ صحیح: ${fa(avg)}٪</p><p>غلط یا بی‌پاسخ: ${fa(100-avg)}٪</p>`:''}</div>${weak.length?`<div class="card"><h3>نیازمند مرور</h3>${weak.map(t=>`<p>• ${t}</p>`).join('')}</div>`:''}${COURSES.map(c=>`<div class="card"><div class="row"><b>${c}</b><span>${fa(pct(c))}٪</span></div>${bar(pct(c))}<div class="muted">${PODS.map((p,j)=>p+': '+fa(pct(c,j))+'٪').join(' · ')}</div></div>`).join('')}`},
+favs:()=>`<h1>علاقه‌مندی‌ها</h1>${S.favs.length?S.favs.map(id=>{const[c,p,k]=id.split('|');return `<div class="card row"><span>${KINDS[k]} · ${c} · ${PODS[p]}</span><span><button onclick="go('pod',${COURSES.indexOf(c)},${p})">مشاهده</button><button class="alt" onclick="fav('${id}')">حذف</button></span></div>`}).join(''):'<p class="muted">هنوز چیزی ذخیره نکرده‌اید. در صفحه پودمان روی ☆ بزنید.</p>'}`,
+notes:()=>{const all=[['📚','درس جدید دانش فنی منتشر شد.','task'],['📝','آزمون جدید ریاضی اضافه شد.','exam'],['👩‍🏫','پیام معلم: پودمان اول را مرور کنید.','msg'],['🏫','اطلاعیه مدرسه: برنامه هفتگی به‌روز شد.','']];return `<h1>اعلان‌ها و پیام‌ها</h1>${all.map((x,i)=>x[2]&&!S.set[x[2]]?'':`<div class="card row"><span>${x[0]} ${x[1]}</span>${S.read.includes(i)?'<span class="muted">خوانده‌شده</span>':`<button class="alt" onclick="S.read.push(${i});save();render()">خواندم</button>`}</div>`).join('')}`},
+
+settings:()=>{
+  const s=S.set,u=S.user,ck=(k,t)=>`<label><input type="checkbox" ${s[k]?'checked':''} onchange="setv('${k}',this.checked)">${t}</label>`;
+  const curTheme=s.theme||0;
+  const swatches=THEMES.map((t,i)=>`<div class="theme-swatch ${i===curTheme?'sel':''}" style="background:linear-gradient(135deg,${t.g1},${t.g2} 55%,${t.g3})" title="${t.name}" onclick="setv('theme',${i})"></div>`).join('');
+  return `<h1>تنظیمات</h1>
+  <div class="card"><h2>حساب کاربری</h2><p class="muted">${esc(u.phone)}</p><input value="${esc(u.name)}" onchange="S.user.name=this.value.trim()||S.user.name;updateMyStats();save();toast('ذخیره شد')"></div>
+  <div class="card"><h2>🎨 تم رنگی</h2>
+    <div class="theme-swatches">${swatches}</div>
+    <p class="muted" style="font-size:.85rem">رنگ دلخواهت رو انتخاب کن! (فعلی: ${THEMES[curTheme].name})</p>
+  </div>
+  <div class="card"><h2>تجربه یادگیری</h2>
+    <label>هدف مطالعه روزانه (دقیقه)<input type="number" min="5" value="${s.goal}" onchange="setv('goal',+this.value)"></label>
+    <label>ساعت یادآوری مطالعه<input type="time" value="${s.remind}" onchange="setv('remind',this.value)"></label>
+  </div>
+  <div class="card"><h2>🔊 صدا</h2>${ck('sfx','صدای بازی (افکت‌های صوتی)')}</div>
+  <div class="card"><h2>اعلان‌ها</h2>${ck('exam','آزمون‌ها')}${ck('task','درس و تکالیف')}${ck('msg','پیام معلم')}</div>
+  <div class="card"><h2>ظاهر و دسترس‌پذیری</h2>${ck('dark','حالت تاریک')}${ck('calm','کاهش حرکت‌ها')}<label>اندازه نوشته<select onchange="setv('size',+this.value)">${[[14,'کوچک'],[16,'معمولی'],[19,'بزرگ']].map(o=>`<option value="${o[0]}" ${s.size==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label></div>
+  <div class="card"><h2>📤 خروجی و ورودی اطلاعات</h2>
+    <p class="muted">پیشرفتت رو ذخیره یا روی دستگاه دیگه بازیابی کن.</p>
+    <button class="alt" onclick="exportData()">📤 خروجی JSON</button>
+    <button class="alt" onclick="document.getElementById('importFile').click()">📥 ورودی JSON</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)">
+  </div>
+  <div class="card"><h2>امنیت و حریم خصوصی</h2><p class="muted">در این نسخه اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p><button onclick="updateMyStats();S.user=null;save();go('home')">خروج از حساب</button></div>
+  <div class="card"><h2>بازنشانی</h2><button class="alt" onclick="if(confirm('تنظیمات به حالت اولیه برگردد؟')){S.set=Object.assign({},DEF.set);save();render()}">بازنشانی تنظیمات</button></div>`;
+},
+
+games:()=>{
+  const recs=(S.pkRecords||[]).slice().sort((a,b)=>(b.goals||0)-(a.goals||0)).slice(0,10);
+  return `<h1>⚽ بازی پنالتی نکستا</h1>
+  <p class="pk-hint">روی یکی از هدف‌های 🎯 داخل دروازه بزن تا شوت کنی! هر گل = ۲ امتیاز · هر ۳ گل پشت سر هم = ۴ امتیاز 🔥</p>
+  <div id="pkWrap">
+    <div id="pkField">
+      <div class="pitch"></div>
+      <div class="pitch-line"></div>
+      <div class="spot"></div>
+      <div class="goal"></div>
+      <div id="keeper">
+        <div class="k-body"></div>
+        <div class="k-head"></div>
+        <div class="k-gloves"></div>
+      </div>
+      <div id="pkBall"><span id="pkBallInner" style="position:absolute;font-size:1.6rem;line-height:1">${BALL_STYLES[S.pkBall||0].emoji}</span></div>
+      <div id="pkHud">
+        <div class="pk-box goals"><span>گل‌ها</span><b id="pkScore">۰ / ۰</b></div>
+        <div class="pk-box"><span>شوت</span><b id="pkHist">۰ از ۵</b></div>
+        <div class="pk-box streak" style="display:none"><span>استریک</span><b id="pkStreak">× ۰</b></div>
+        <div class="pk-box"><span>امتیاز کل</span><b>${fa(S.points)}</b></div>
+      </div>
+      <div id="pkMsg"></div>
+      <div id="pkTimer"><div id="pkTimerBar"></div></div>
+    </div>
+    <div class="pk-progress" id="pkDots"></div>
+    <div class="pk-controls">
+      <button class="pk-btn" id="pkRestart" style="display:none" onclick="pkStartNew()">🔄 شروع مجدد</button>
+      <button class="pk-btn alt" onclick="pkStartNew()">♻️ ریست بازی</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>🎨 انتخاب توپ</h2>
+    <div class="pk-ball-picker">
+      ${BALL_STYLES.map((b,i)=>`<div class="pk-ball-opt ${S.pkBall==i?'sel':''}" onclick="pkSetBall(${i})" title="${b.emoji}">${b.emoji}</div>`).join('')}
+    </div>
+    <p class="muted" style="text-align:center;font-size:.8rem">ظاهر توپت رو انتخاب کن!</p>
+  </div>
+  <div class="card">
+    <h2>🏆 جدول رکوردهای پنالتی</h2>
+    ${recs.length?recs.map((r,i)=>{
+      const medal=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+      return `<div class="rec-row">
+        <div class="rec-rank ${medal}">${i+1}</div>
+        <div class="rec-name">${esc(r.name)}</div>
+        <div class="rec-score">${fa(r.goals||0)} گل</div>
+      </div>`;
+    }).join(''):'<p class="muted">هنوز کسی گل نزده!</p>'}
+  </div>
+  <div class="card">
+    <h2>🏆 رکوردهای تو</h2>
+    <p>بهترین نتیجه پنالتی: <b>${fa(S.pkBest||0)}</b> گل</p>
+    <p>مجموع گل‌های زده: <b>${fa(S.pkTotalGoals||0)}</b></p>
+    <p>مجموع شوت‌ها: <b>${fa(S.pkTotalShots||0)}</b></p>
+    ${S.pkTotalShots?`<p>دقت کلی: <b>${fa(Math.round((S.pkTotalGoals||0)*100/S.pkTotalShots))}٪</b></p>`:''}
+  </div>
+  <div class="card">
+    <h2>📋 قوانین بازی</h2>
+    <p class="muted">• هر بازی ۵ شوت داره<br>• هر شوت ۳ ثانیه فرصت داری ⏱️<br>• دروازه‌بان با هر گل باهوش‌تر می‌شه 🧤<br>• هر گل ۲ امتیاز، استریک ۳ گل = ۴ امتیاز 🔥<br>• رکوردت توی جدول ثبت می‌شه 🏆</p>
+  </div>`;
+},
+
+support:()=>`<h1>پشتیبانی</h1><div class="card"><h2>ثبت درخواست</h2><select id="sub"><option>مشکل ورود</option><option>مشاهده فیلم</option><option>دانلود جزوه</option><option>آزمون</option><option>حساب کاربری</option></select><textarea id="txt" rows="3" placeholder="توضیح مشکل"></textarea><button onclick="ticket()">ثبت</button></div>${S.tickets.map(t=>`<div class="card"><b>پیگیری ${fa(t.id)} · ${t.s}</b><p>${esc(t.t)}</p><span class="muted">وضعیت: ثبت‌شده (نمونه)</span></div>`).join('')}<h2>سؤالات متداول</h2>${[['وارد حساب نمی‌شوم','شماره و کد تأیید را دوباره بررسی کنید.'],['فیلم پخش نمی‌شود','اتصال اینترنت را بررسی و صفحه را دوباره باز کنید.'],['جزوه دانلود نمی‌شود','فضای خالی دستگاه را بررسی کنید.'],['نتیجه آزمون کجاست؟','در بخش آزمون‌ها، قسمت سابقه.']].map(f=>`<details class="card"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}`
+};
+
+const MENU=[['courses','📚','درس‌های من'],['files','🎬','فیلم‌ها و جزوه‌ها'],['exams','📝','نمونه‌سؤال و آزمون'],['calendar','📅','تقویم درسی'],['teachers','👨‍🏫','معلمان و مدیر'],['badges','🏅','نشان‌های من'],['members','👥','اعضای نکستا'],['about','📚','درباره ما'],['settings','⚙️','تنظیمات'],['games','🎮','بازی پنالتی'],['support','🎧','پشتیبانی']];
+
+function refreshMembers(){updateMyStats();save();syncCloud();toast('لیست بروزرسانی شد')}
+function filterMembers(){const q=$('uSearch').value.trim().toLowerCase();const list=S.users.filter(u=>!q||(u.name&&u.name.toLowerCase().includes(q))||(u.phone&&u.phone.includes(en(q))));$('uFiltered').innerHTML=list.length?list.map(u=>`<div class="u-row"><div class="u-avatar">${esc(u.name.charAt(0))}</div><div class="u-info"><b>${esc(u.name)}</b><div class="muted">${esc(u.school||'')} · ${fa(u.points||0)} امتیاز</div></div></div>`).join(''):'<p class="muted">نتیجه‌ای پیدا نشد.</p>'}
+
+function fav(id){S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):S.favs.concat(id);save();bumpDaily('علاقه‌مندی');checkBadges();render()}
+function finish(id){
+  if(S.done[id])return;
+  S.done[id]=1;
+  const [ty,tm,td]=todayJ();
+  S.done[id+'|date']=jToKey(ty,tm,td);
+  addPoints(5,'تکمیل محتوا');
+  updateMyStats();save();
+  bumpDaily('محتوا');
+  let completedNow=0;
+  COURSES.forEach((c,i)=>{PODS.forEach((p,j)=>{if(pct(c,j)===100){const k='p|'+c+'|'+j;if(!S.done[k]){S.done[k]=1;completedNow++}}})});
+  if(completedNow)bumpDaily('پودمان');
+  toast('۵ امتیاز گرفتی');
+  checkBadges();render();
+}
+function setv(k,v){S.set[k]=v;save();apply();toast('ذخیره شد')}
+function items(q='',k='',c='',p='',so='new'){let a=[];COURSES.forEach((n,i)=>PODS.forEach((pn,j)=>KINDS.forEach((kn,m)=>a.push({i,j,m,n,t:`${kn} ${n} - ${pn}`}))));a=a.filter(x=>x.t.includes(q)&&(c===''||x.i==c)&&(p===''||x.j==p)&&(k===''||(k=='f'?S.favs.includes(key(x.n,x.j,x.m)):x.m==k)));if(so=='new')a.reverse();return a.map(x=>`<div class="card row"><span>${x.t}</span><button onclick="go('pod',${x.i},${x.j})">مشاهده</button></div>`).join('')||'<p class="muted">موردی پیدا نشد.</p>'}
+function list(){$('list').innerHTML=items($('q').value.trim(),$('fk').value,$('fc').value,$('fp').value,$('so').value)}
+let Q;
+function start(i,j){const qs=QUIZ[COURSES[i]]||QUIZ.default;Q={t:COURSES[i]+' · '+PODS[j],qs,n:0,ans:qs.map(()=>null)};go('quiz')}
+function end(){if(Q.ans.includes(null)&&!confirm('بعضی سؤال‌ها بی‌پاسخ‌اند. آزمون تمام شود؟'))return;const ok=Q.qs.filter((q,i)=>Q.ans[i]===q[2]).length;S.results.unshift({t:Q.t,p:Math.round(ok*100/Q.qs.length)});if(ok)addPoints(ok*2,'آزمون '+Q.t);updateMyStats();save();go('result')}
+function ticket(){const t=$('txt').value.trim();if(!t)return toast('توضیح مشکل را بنویس');S.tickets.unshift({id:Math.floor(10000+Math.random()*90000),s:$('sub').value,t});save();render();toast('درخواست ثبت شد')}
+
+function exportData(){
+  try{
+    const data={...S};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='nexta-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('📤 اطلاعات ذخیره شد');
+  }catch(e){toast('خطا در خروجی')}
+}
+function importData(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!confirm('اطلاعات فعلی جایگزین می‌شود. مطمئنی؟'))return;
+      S=Object.assign({},DEF,d);
+      S.set=Object.assign({},DEF.set,d.set||{});
+      save();apply();toast('📥 اطلاعات بازیابی شد');
+      go(S.user?'dash':'home');
+    }catch(err){toast('فایل نامعتبر است')}
+  };
+  reader.readAsText(file);
+}
+
+document.addEventListener('click',()=>{unlockAudio()},{once:true});
+
+if('serviceWorker' in navigator){const swCode=`const C='nexta-v15';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const c=res.clone();caches.open(C).then(cache=>cache.put(e.request,c));return res}).catch(()=>caches.match('./'))))});`;try{const blob=new Blob([swCode],{type:'application/javascript'});const url=URL.createObjectURL(blob);navigator.serviceWorker.register(url).catch(()=>{})}catch(e){}}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').classList.add('show')});
+$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return toast('از منوی مرورگر گزینه Add to Home screen را بزن');deferredPrompt.prompt();const r=await deferredPrompt.userChoice;if(r.outcome==='accepted')toast('نکستا نصب شد 🎉');deferredPrompt=null;$('installBtn').classList.remove('show')});
+window.addEventListener('appinstalled',()=>{toast('نکستا نصب شد 🎉');$('installBtn').classList.remove('show')});
+function updOnline(){$('offlineBar').classList.toggle('show',!navigator.onLine)}
+window.addEventListener('online',updOnline);window.addEventListener('offline',updOnline);updOnline();
+
+syncCloud();
+go(S.user?'dash':'home');
+</script>
+</body>
+</html>
